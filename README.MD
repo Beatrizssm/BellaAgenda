@@ -66,8 +66,8 @@ BellaAgenda/
 
 Para executar o projeto, é necessário ter instalado:
 
-- JDK 21
-- MySQL Server 8
+- JDK 21.
+- MySQL Server 8.
 - Conexão com a internet na primeira execução do Maven Wrapper.
 
 O Maven Wrapper já está incluído no projeto, portanto não é necessário instalar o Maven separadamente.
@@ -146,7 +146,17 @@ chmod +x mvnw
 ./mvnw exec:java -Dexec.mainClass=br.edu.poo.m0020.Main
 ```
 
-**Observação:** na primeira execução, o Maven Wrapper poderá baixar automaticamente a versão do Maven configurada no projeto. É necessário ter conexão com a internet.
+### Observações importantes
+
+Para executar o projeto em outro computador, é necessário:
+
+- Ter o JDK 21 instalado.
+- Ter o MySQL Server instalado e em execução.
+- Criar o banco de dados e as tabelas executando o arquivo `banco_de_dados.sql`.
+- Criar o arquivo `.env` na pasta principal do projeto, configurando os dados de conexão com o banco de dados.
+- Ter conexão com a internet na primeira execução, para que o Maven Wrapper possa baixar a versão do Maven configurada no projeto.
+
+O Maven Wrapper permite executar o projeto sem a necessidade de instalar o Maven separadamente.
 
 ## API externa
 
