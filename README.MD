@@ -1,4 +1,3 @@
-
 # Bella Agenda
 
 Sistema de gerenciamento de agendamentos para um salão de manicure, desenvolvido em Java com banco de dados MySQL.
@@ -26,6 +25,8 @@ O Bella Agenda tem como objetivo facilitar o gerenciamento de clientes, serviço
 - Cadastrar agendamentos.
 - Listar agendamentos.
 - Relacionar clientes aos serviços cadastrados.
+
+Para encerrar o sistema, selecione a opção `0` no menu principal.
 
 ## Tecnologias utilizadas
 
@@ -106,6 +107,8 @@ O script criará automaticamente o banco de dados `bella_agenda` e as seguintes 
 - `clientes`
 - `servicos`
 - `agendamentos`
+
+Após executar o script, verifique se o banco de dados `bella_agenda` foi criado corretamente no MySQL Workbench.
 
 ## Configuração das variáveis de ambiente
 
