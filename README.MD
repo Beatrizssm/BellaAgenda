@@ -67,8 +67,9 @@ BellaAgenda/
 Para executar o projeto, é necessário ter instalado:
 
 - JDK 21.
-- MySQL Server 8.
+- MySQL Server 8 ou superior.
 - Git.
+- MySQL Workbench (recomendado).
 - Conexão com a internet na primeira execução do Maven Wrapper.
 
 O Maven Wrapper já está incluído no projeto, portanto não é necessário instalar o Maven separadamente.
