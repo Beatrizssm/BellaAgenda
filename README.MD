@@ -68,9 +68,30 @@ Para executar o projeto, é necessário ter instalado:
 
 - JDK 21.
 - MySQL Server 8.
+- Git.
 - Conexão com a internet na primeira execução do Maven Wrapper.
 
 O Maven Wrapper já está incluído no projeto, portanto não é necessário instalar o Maven separadamente.
+
+## Dependências do projeto
+
+As dependências são gerenciadas pelo Maven por meio do arquivo `pom.xml`.
+
+Principais dependências utilizadas:
+
+- **MySQL Connector/J:** permite a conexão entre Java e MySQL.
+- **dotenv-java:** permite carregar as configurações do arquivo `.env`.
+- **Gson:** auxilia no processamento das respostas JSON da API ViaCEP.
+- **Exec Maven Plugin:** permite executar a aplicação pelo Maven.
+
+## Como obter o projeto
+
+Abra o terminal e execute:
+
+```bash
+git clone https://github.com/Beatrizssm/BellaAgenda.git
+cd BellaAgenda
+```
 
 ## Configuração do banco de dados
 
@@ -150,7 +171,7 @@ chmod +x mvnw
 
 Para executar o projeto em outro computador, é necessário:
 
-- Ter o JDK 21 instalado.
+- Ter o JDK 21 instalado e configurado.
 - Ter o MySQL Server instalado e em execução.
 - Criar o banco de dados e as tabelas executando o arquivo `banco_de_dados.sql`.
 - Criar o arquivo `.env` na pasta principal do projeto, configurando os dados de conexão com o banco de dados.
@@ -168,7 +189,7 @@ Documentação: https://viacep.com.br/
 
 O sistema utiliza o MySQL para armazenar os dados de clientes, serviços e agendamentos.
 
-Os agendamentos possuem relacionamento com as tabelas de clientes e serviços por meio de chaves estrangeiras.
+Os agendamentos possuem relacionamento com as tabelas de clientes e serviços por meio de chaves estrangeiras, garantindo a integridade dos dados.
 
 ## Desenvolvedora
 
