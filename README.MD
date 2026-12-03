@@ -41,18 +41,23 @@ O Bella Agenda tem como objetivo facilitar o gerenciamento de clientes, serviço
 
 ```text
 BellaAgenda/
+├── .mvn/
+│   └── wrapper/
 ├── src/
-│   └── main/
-│       └── java/
-│           └── br/edu/poo/m0020/
-│               ├── api/
-│               ├── dao/
-│               ├── model/
-│               ├── Conexao.java
-│               └── Main.java
+│   ├── main/
+│   │   └── java/
+│   │       └── br/edu/poo/m0020/
+│   │           ├── api/
+│   │           ├── dao/
+│   │           ├── model/
+│   │           ├── Conexao.java
+│   │           └── Main.java
+│   └── test/
 ├── .env.example
 ├── .gitignore
 ├── banco_de_dados.sql
+├── mvnw
+├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
@@ -61,13 +66,15 @@ BellaAgenda/
 
 Para executar o projeto, é necessário ter instalado:
 
-- JDK 21 ou superior compatível.
-- Apache Maven.
-- MySQL Server 8.
+- JDK 21
+- MySQL Server 8
+- Conexão com a internet na primeira execução do Maven Wrapper.
+
+O Maven Wrapper já está incluído no projeto, portanto não é necessário instalar o Maven separadamente.
 
 ## Configuração do banco de dados
 
-1. Abra o MySQL Workbench.
+1. Abra o MySQL Workbench ou outro cliente MySQL.
 2. Conecte-se ao servidor MySQL.
 3. Abra o arquivo `banco_de_dados.sql`.
 4. Execute todo o script.
@@ -99,21 +106,47 @@ Substitua `sua_senha_do_mysql` pela senha configurada no seu servidor MySQL.
 
 ## Como executar o projeto
 
-Abra o terminal na pasta principal do projeto e execute:
+O projeto utiliza Maven Wrapper para facilitar a execução em diferentes sistemas operacionais.
 
-### 1. Compilar o projeto
+### Windows
 
-```bash
-mvn clean compile
+Abra o terminal na pasta principal do projeto.
+
+**1. Compilar:**
+
+```powershell
+.\mvnw.cmd clean compile
 ```
 
-### 2. Executar o sistema
+**2. Executar:**
 
-```bash
-mvn org.codehaus.mojo:exec-maven-plugin:3.8.0:java -Dexec.mainClass=br.edu.poo.m0020.Main
+```powershell
+.\mvnw.cmd exec:java "-Dexec.mainClass=br.edu.poo.m0020.Main"
 ```
 
-Após a execução, o menu principal do Bella Agenda será exibido no terminal.
+### macOS (MacBook)
+
+Abra o Terminal na pasta principal do projeto.
+
+**1. Dar permissão de execução ao Maven Wrapper:**
+
+```bash
+chmod +x mvnw
+```
+
+**2. Compilar:**
+
+```bash
+./mvnw clean compile
+```
+
+**3. Executar:**
+
+```bash
+./mvnw exec:java -Dexec.mainClass=br.edu.poo.m0020.Main
+```
+
+**Observação:** na primeira execução, o Maven Wrapper poderá baixar automaticamente a versão do Maven configurada no projeto. É necessário ter conexão com a internet.
 
 ## API externa
 
