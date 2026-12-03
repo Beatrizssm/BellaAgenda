@@ -13,6 +13,15 @@ public class Cliente {
 
     public Cliente(String nome, String telefone, String cep,
                    String rua, String bairro, String cidade) {
+
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do cliente é obrigatório.");
+        }
+
+        if (telefone == null || telefone.trim().isEmpty()) {
+            throw new IllegalArgumentException("O telefone do cliente é obrigatório.");
+        }
+
         this.nome = nome;
         this.telefone = telefone;
         this.cep = cep;

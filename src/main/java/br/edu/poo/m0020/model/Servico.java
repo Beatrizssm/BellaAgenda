@@ -1,3 +1,4 @@
+
 package br.edu.poo.m0020.model;
 
 public class Servico {
@@ -9,6 +10,19 @@ public class Servico {
     private int duracaoMinutos;
 
     public Servico(String nome, String descricao, double preco, int duracaoMinutos) {
+
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do serviço é obrigatório.");
+        }
+
+        if (!Double.isFinite(preco) || preco <= 0) {
+            throw new IllegalArgumentException("O preço deve ser maior que zero.");
+        }
+
+        if (duracaoMinutos <= 0) {
+            throw new IllegalArgumentException("A duração deve ser maior que zero.");
+        }
+
         this.nome = nome;
         this.descricao = descricao;
         this.preco = preco;

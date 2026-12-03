@@ -22,7 +22,7 @@ public class Main {
         ServicoDAO servicoDAO = new ServicoDAO();
         AgendamentoDAO agendamentoDAO = new AgendamentoDAO();
 
-        int opcao;
+        int opcao = -1;
 
         do {
             System.out.println("\n================================");
@@ -42,10 +42,14 @@ public class Main {
             System.out.println("================================");
             System.out.print("Escolha uma opção: ");
 
-            opcao = entrada.nextInt();
-            entrada.nextLine();
+            if (!entrada.hasNextLine()) {
+                break;
+            }
+
+            String escolha = entrada.nextLine();
 
             try {
+                opcao = Integer.parseInt(escolha);
 
                 switch (opcao) {
 
@@ -53,8 +57,18 @@ public class Main {
                         System.out.print("Nome do cliente: ");
                         String nome = entrada.nextLine();
 
+                        if (nome.trim().isEmpty()) {
+                            System.out.println("Erro: O nome do cliente é obrigatório.");
+                            break;
+                        }
+
                         System.out.print("Telefone: ");
                         String telefone = entrada.nextLine();
+
+                        if (telefone.trim().isEmpty()) {
+                            System.out.println("Erro: O telefone do cliente é obrigatório.");
+                            break;
+                        }
 
                         System.out.print("CEP: ");
                         String cep = entrada.nextLine();
@@ -72,20 +86,22 @@ public class Main {
 
                     case 3:
                         System.out.print("ID do cliente: ");
-                        int idClienteAtualizar = entrada.nextInt();
-                        entrada.nextLine();
+                        int idClienteAtualizar = Integer.parseInt(entrada.nextLine());
 
                         System.out.print("Novo telefone: ");
                         String novoTelefone = entrada.nextLine();
 
-                        clienteDAO.atualizar(
-                                idClienteAtualizar, novoTelefone
-                        );
+                        if (novoTelefone.trim().isEmpty()) {
+                            System.out.println("Erro: O telefone é obrigatório.");
+                            break;
+                        }
+
+                        clienteDAO.atualizar(idClienteAtualizar, novoTelefone);
                         break;
 
                     case 4:
                         System.out.print("ID do cliente: ");
-                        int idClienteExcluir = entrada.nextInt();
+                        int idClienteExcluir = Integer.parseInt(entrada.nextLine());
 
                         clienteDAO.excluir(idClienteExcluir);
                         break;
@@ -94,15 +110,29 @@ public class Main {
                         System.out.print("Nome do serviço: ");
                         String nomeServico = entrada.nextLine();
 
+                        if (nomeServico.trim().isEmpty()) {
+                            System.out.println("Erro: O nome do serviço é obrigatório.");
+                            break;
+                        }
+
                         System.out.print("Descrição: ");
                         String descricao = entrada.nextLine();
 
                         System.out.print("Preço: ");
-                        double preco = entrada.nextDouble();
+                        double preco = Double.parseDouble(entrada.nextLine().replace(",", "."));
+
+                        if (!Double.isFinite(preco) || preco <= 0) {
+                            System.out.println("Erro: O preço deve ser maior que zero.");
+                            break;
+                        }
 
                         System.out.print("Duração em minutos: ");
-                        int duracao = entrada.nextInt();
-                        entrada.nextLine();
+                        int duracao = Integer.parseInt(entrada.nextLine());
+
+                        if (duracao <= 0) {
+                            System.out.println("Erro: A duração deve ser maior que zero.");
+                            break;
+                        }
 
                         Servico servico = new Servico(
                                 nomeServico, descricao, preco, duracao
@@ -117,33 +147,40 @@ public class Main {
 
                     case 7:
                         System.out.print("ID do serviço: ");
-                        int idServicoAtualizar = entrada.nextInt();
+                        int idServicoAtualizar = Integer.parseInt(entrada.nextLine());
 
                         System.out.print("Novo preço: ");
-                        double novoPreco = entrada.nextDouble();
+                        double novoPreco = Double.parseDouble(entrada.nextLine().replace(",", "."));
 
-                        servicoDAO.atualizar(
-                                idServicoAtualizar, novoPreco
-                        );
+                        if (!Double.isFinite(novoPreco) || novoPreco <= 0) {
+                            System.out.println("Erro: O preço deve ser maior que zero.");
+                            break;
+                        }
+
+                        servicoDAO.atualizar(idServicoAtualizar, novoPreco);
                         break;
 
                     case 8:
                         System.out.print("ID do serviço: ");
-                        int idServicoExcluir = entrada.nextInt();
+                        int idServicoExcluir = Integer.parseInt(entrada.nextLine());
 
                         servicoDAO.excluir(idServicoExcluir);
                         break;
 
                     case 9:
                         System.out.print("ID do cliente: ");
-                        int clienteId = entrada.nextInt();
+                        int clienteId = Integer.parseInt(entrada.nextLine());
 
                         System.out.print("ID do serviço: ");
-                        int servicoId = entrada.nextInt();
+                        int servicoId = Integer.parseInt(entrada.nextLine());
 
                         System.out.print("Quantos dias a partir de hoje? ");
-                        int dias = entrada.nextInt();
-                        entrada.nextLine();
+                        int dias = Integer.parseInt(entrada.nextLine());
+
+                        if (dias < 0) {
+                            System.out.println("Erro: A quantidade de dias não pode ser negativa.");
+                            break;
+                        }
 
                         Agendamento agendamento = new Agendamento(
                                 clienteId,
@@ -167,6 +204,8 @@ public class Main {
                         System.out.println("Opção inválida!");
                 }
 
+            } catch (NumberFormatException erro) {
+                System.out.println("Erro: Digite um número válido.");
             } catch (Exception erro) {
                 System.out.println("Ocorreu um erro: " + erro.getMessage());
             }
